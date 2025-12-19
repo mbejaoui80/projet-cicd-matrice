@@ -1,0 +1,20 @@
+name: CI Matrice de Compatibilité
+
+on: [push]
+
+jobs:
+  test-multi-version:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # On définit les versions que l'on veut tester en parallèle
+        python-version: ["3.10", "3.11", "3.12"]
+    
+    steps:
+      - name: Recupere le code
+        uses: actions/checkout@v4
+
+      - name: Build et Test pour Python ${{ matrix.python-version }}
+        run: |
+          docker build --build-arg PYTHON_VER=${{ matrix.python-version }} -t test-${{ matrix.python-version }} .
+          docker run test-${{ matrix.python-version }}
